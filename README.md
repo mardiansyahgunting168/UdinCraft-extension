@@ -64,6 +64,21 @@ api.whatsapp.com in WhatsApp, an open.spotify.com track, album, artist, playlist
 episode in Spotify, and a claude.ai conversation in Claude. Each site has to be allowed in
 step 3; set one to **Deny** there to keep it in Safari.
 
+## Firefox
+
+`firefox-extension/manifest.json` is the same extension for Firefox 128 or later, with
+`brave-extension/content.js`. Load it in `about:debugging#/runtime/this-firefox` > **Load
+Temporary Add-on…**; unsigned, it stays only until Firefox quits.
+
+## Releases
+
+Pushing a tag `v<version>`, the version in the three manifests, runs
+`.github/workflows/release.yml`. It builds the Chrome zip (also for Brave, Edge, Opera), the
+Firefox `.xpi`, `udinCraft Safari.app` and `udinCraft Open.app`, and publishes them as a GitHub
+release with `.github/release-notes.md`. The repository secret `NEXTCLOUD_HOST` names the server
+the release is built for. `./build.sh <folder>` and `./build-safari.sh <folder>` only build the
+app in that folder, without registering it.
+
 ## What still opens in the browser
 
 - A click with ⌘, ⌥, ⇧ or Ctrl held, and "Open with Craft" in the file's menu.

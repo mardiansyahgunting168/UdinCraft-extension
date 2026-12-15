@@ -1,9 +1,10 @@
 #!/bin/zsh
 # Builds ~/Applications/udinCraft Open.app and makes it the app that opens office and PDF files
 # (it passes the ones outside the Nextcloud folder on to their Craft app: see open.sh).
+# `./build.sh <folder>` only builds the app in that folder (for a release): nothing is registered.
 set -e
 here=${0:A:h}
-app="$HOME/Applications/udinCraft Open.app"
+app="${1:-$HOME/Applications}/udinCraft Open.app"
 plist="$app/Contents/Info.plist"
 types=(
 	org.openxmlformats.wordprocessingml.document com.microsoft.word.doc
@@ -41,6 +42,7 @@ for type in $types; do
 done
 
 /usr/bin/codesign --force --sign - "$app"
+[[ -z $1 ]] || exit 0
 /System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister -f "$app"
 /usr/bin/swift "$here/set-default.swift" "$app" $types
 # The kinds the launcher doesn't open from the cloud go straight to their Craft app.

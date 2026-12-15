@@ -1,0 +1,49 @@
+# Pushing a tag v<version> (the version in the manifests) builds the extension for Chrome and the
+# other Chromium browsers, Firefox and Safari, and udinCraft Open.app, and publishes them as a
+# GitHub release. The source names a placeholder server; the release is built for the server in
+# the repository secret NEXTCLOUD_HOST (a host name, such as cloud.example.org).
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check the version and set the server
+        env:
+          HOST: ${{ secrets.NEXTCLOUD_HOST }}
+        run: |
+          version=${GITHUB_REF_NAME#v}
+          for manifest in brave-extension firefox-extension safari-extension; do
+            found=$(plutil -extract version raw "$manifest/manifest.json")
+            [ "$found" = "$version" ] || { echo "::error::$manifest/manifest.json is $found, the tag is $version"; exit 1; }
+          done
+          case $HOST in
+            '' | *[!A-Za-z0-9.-]*) echo "::error::Set the repository secret NEXTCLOUD_HOST to the server's host name"; exit 1 ;;
+          esac
+          grep -rl --exclude-dir=.git --exclude-dir=.github 'nextcloud\.example\.com' . | xargs sed -i '' "s/nextcloud\.example\.com/$HOST/g"
+          echo "VERSION=$version" >> "$GITHUB_ENV"
+
+      - name: Build
+        run: |
+          mkdir -p dist build/firefox build/apps
+          (cd brave-extension && zip -qr "../dist/udincraft-chrome-$VERSION.zip" manifest.json content.js)
+          cp firefox-extension/manifest.json brave-extension/content.js build/firefox/
+          (cd build/firefox && zip -qr "../../dist/udincraft-firefox-$VERSION.xpi" manifest.json content.js)
+          ./build-safari.sh build/apps
+          ./build.sh build/apps
+          ditto -c -k --keepParent "build/apps/udinCraft Safari.app" "dist/udincraft-safari-$VERSION.zip"
+          ditto -c -k --keepParent "build/apps/udinCraft Open.app" "dist/udincraft-open-app-$VERSION.zip"
+
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" dist/* --title "udinCraft $VERSION" --notes-file .github/release-notes.md

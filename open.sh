@@ -10,8 +10,11 @@
 # A udincraft://file?… link names a file of a kind the launcher doesn't open from the server: its
 # copy in the Nextcloud folder opens in its Craft app.
 
-root="$HOME/Library/CloudStorage/Nextcloud-nextcloud.example.com-MardiansyahGunting"
 server="https://nextcloud.example.com"
+# The Nextcloud app's folder for this server (Nextcloud-<server>-<account>); without one, a path
+# that is never there.
+root=("$HOME"/Library/CloudStorage/Nextcloud-${server#https://}-*(N/[1]))
+root=${root[1]:-/nonexistent/nextcloud}
 launcher="/Applications/ArtCraft Launcher.app"
 here=${0:A:h}
 

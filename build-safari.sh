@@ -3,10 +3,11 @@
 # with a native handler that opens the udincraft:// links. Needs no Xcode. Signed with an Apple
 # Development identity when the keychain has one; otherwise ad hoc, and Safari then shows it only
 # while Settings > Developer > "Allow unsigned extensions" is ticked (Safari unticks it on quit).
+# `./build-safari.sh <folder>` only builds the app in that folder (for a release): nothing is registered.
 set -e
 here=${0:A:h}
 src="$here/safari-extension"
-app="$HOME/Applications/udinCraft Safari.app"
+app="${1:-$HOME/Applications}/udinCraft Safari.app"
 appex="$app/Contents/PlugIns/udinCraft Extension.appex"
 version=$(/usr/bin/plutil -extract version raw "$src/manifest.json")
 
@@ -54,6 +55,7 @@ identity=$(/usr/bin/security find-identity -v -p codesigning | /usr/bin/awk '/Ap
 /usr/bin/codesign --force --sign "${identity:--}" --entitlements "$entitlements" "$appex"
 /usr/bin/codesign --force --sign "${identity:--}" "$app"
 rm -f "$entitlements"
+[[ -z $1 ]] || { print "Built $app (signed: ${identity:-ad hoc})"; exit 0 }
 
 /System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister -f "$app"
 /usr/bin/pluginkit -a "$appex"
