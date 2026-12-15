@@ -1,8 +1,8 @@
 #!/bin/zsh
-# What artcraft-ext Open.app runs for each thing macOS hands it: a udincraft://open?… link from the
+# What udinCraft Open.app runs for each thing macOS hands it: a udincraft://open?… link from the
 # browser, or a file opened in Finder.
 #
-# A file in the Nextcloud folder is opened by ArtCraft Launcher from the server (live, where its
+# A file in the Nextcloud folder is opened by udinCraft Launcher from the server (live, where its
 # app can), as a click on the Cloud page would. A file anywhere else opens in its Craft app.
 #
 # A udincraft://talk?token=… link shows that conversation in Nextcloud Talk.
@@ -40,7 +40,7 @@ talk() {
 	"$here/talk-go" $port --list
 	if (($? == 2)); then
 		if /usr/bin/pgrep -xq 'Nextcloud Talk'; then
-			/usr/bin/osascript -e 'display dialog "To open this conversation, Nextcloud Talk has to restart once. A call in progress would end." with title "artcraft-ext Open" buttons {"Cancel", "Restart Talk"} default button 2 cancel button 1 giving up after 120' | /usr/bin/grep -q 'Restart Talk' || return
+			/usr/bin/osascript -e 'display dialog "To open this conversation, Nextcloud Talk has to restart once. A call in progress would end." with title "udinCraft Open" buttons {"Cancel", "Restart Talk"} default button 2 cancel button 1 giving up after 120' | /usr/bin/grep -q 'Restart Talk' || return
 			/usr/bin/pkill -x 'Nextcloud Talk'
 			for wait in {1..20}; do /usr/bin/pgrep -xq 'Nextcloud Talk' || break; sleep 0.5; done
 		fi
@@ -88,7 +88,7 @@ from_folder() {
 	if [[ -f $root$name ]]; then
 		craft "$root$name"
 	else
-		/usr/bin/osascript -e 'display notification "This file is not in the Nextcloud folder on this Mac." with title "artcraft-ext Open"'
+		/usr/bin/osascript -e 'display notification "This file is not in the Nextcloud folder on this Mac." with title "udinCraft Open"'
 	fi
 }
 

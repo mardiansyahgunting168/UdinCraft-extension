@@ -1,5 +1,5 @@
 // The native side of the Safari extension: opens the link that background.js sends, which macOS
-// hands to its app (a udincraft:// link to artcraft-ext Open.app). Any other kind of link is refused.
+// hands to its app (a udincraft:// link to udinCraft Open.app). Any other kind of link is refused.
 // The answer says whether it was opened: it isn't when no app on this Mac takes the link.
 import AppKit
 import SafariServices

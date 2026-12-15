@@ -1,5 +1,5 @@
 #!/bin/zsh
-# Builds ~/Applications/artcraft-ext Safari.app: the Safari form of brave-extension (same content.js),
+# Builds ~/Applications/udinCraft Safari.app: the Safari form of brave-extension (same content.js),
 # with a native handler that opens the udincraft:// links. Needs no Xcode. Signed with an Apple
 # Development identity when the keychain has one; otherwise ad hoc, and Safari then shows it only
 # while Settings > Developer > "Allow unsigned extensions" is ticked (Safari unticks it on quit).
@@ -7,8 +7,8 @@
 set -e
 here=${0:A:h}
 src="$here/safari-extension"
-app="${1:-$HOME/Applications}/artcraft-ext Safari.app"
-appex="$app/Contents/PlugIns/artcraft-ext Extension.appex"
+app="${1:-$HOME/Applications}/udinCraft Safari.app"
+appex="$app/Contents/PlugIns/udinCraft Extension.appex"
 version=$(/usr/bin/plutil -extract version raw "$src/manifest.json")
 
 plist() { # file, bundle id, executable, package type, extra keys
@@ -19,7 +19,7 @@ plist() { # file, bundle id, executable, package type, extra keys
 	<key>CFBundleIdentifier</key><string>$2</string>
 	<key>CFBundleExecutable</key><string>$3</string>
 	<key>CFBundleName</key><string>$3</string>
-	<key>CFBundleDisplayName</key><string>artcraft-ext: open in desktop app</string>
+	<key>CFBundleDisplayName</key><string>udinCraft: open in desktop app</string>
 	<key>CFBundlePackageType</key><string>$4</string>
 	<key>CFBundleInfoDictionaryVersion</key><string>6.0</string>
 	<key>CFBundleShortVersionString</key><string>$version</string>
@@ -32,16 +32,16 @@ PLIST
 
 rm -rf "$app"
 mkdir -p "$app/Contents/MacOS" "$appex/Contents/MacOS" "$appex/Contents/Resources"
-plist "$app/Contents/Info.plist" com.example.udincraft-safari 'artcraft-ext Safari' APPL \
+plist "$app/Contents/Info.plist" com.example.udincraft-safari 'udinCraft Safari' APPL \
 	'<key>NSPrincipalClass</key><string>NSApplication</string>'
-plist "$appex/Contents/Info.plist" com.example.udincraft-safari.Extension 'artcraft-ext Extension' 'XPC!' \
+plist "$appex/Contents/Info.plist" com.example.udincraft-safari.Extension 'udinCraft Extension' 'XPC!' \
 	'<key>NSExtension</key><dict>
 		<key>NSExtensionPointIdentifier</key><string>com.apple.Safari.web-extension</string>
 		<key>NSExtensionPrincipalClass</key><string>SafariWebExtensionHandler</string>
 	</dict>'
-/usr/bin/swiftc -O "$src/app.swift" -o "$app/Contents/MacOS/artcraft-ext Safari"
-/usr/bin/swiftc -O -parse-as-library -application-extension -module-name ArtcraftExtExtension "$src/handler.swift" \
-	-Xlinker -e -Xlinker _NSExtensionMain -o "$appex/Contents/MacOS/artcraft-ext Extension"
+/usr/bin/swiftc -O "$src/app.swift" -o "$app/Contents/MacOS/udinCraft Safari"
+/usr/bin/swiftc -O -parse-as-library -application-extension -module-name udinCraftExtension "$src/handler.swift" \
+	-Xlinker -e -Xlinker _NSExtensionMain -o "$appex/Contents/MacOS/udinCraft Extension"
 cp "$src/manifest.json" "$src/background.js" "$src/sites.js" "$here/brave-extension/content.js" "$appex/Contents/Resources/"
 
 # Safari only loads an extension that is sandboxed.

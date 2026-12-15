@@ -1,11 +1,11 @@
 {
   "manifest_version": 3,
-  "name": "artcraft-ext: open in desktop app",
+  "name": "udinCraft: open in desktop app",
   "version": "0.4.2",
-  "description": "On nextcloud.example.com, an Office or PDF file (clicked in Files, or reached through a /f/ link) opens in its desktop Craft app through ArtCraft Launcher. Talk /call/ links stay in the browser.",
+  "description": "On nextcloud.example.com, an Office or PDF file (clicked in Files, or reached through a /f/ link) opens in its desktop Craft app through udinCraft Launcher. Talk /call/ links stay in the browser.",
   "browser_specific_settings": {
     "gecko": {
-      "id": "artcraft-ext@mardiansyahgunting168.github.io",
+      "id": "udincraft-open@mardiansyahgunting168.github.io",
       "strict_min_version": "128.0"
     }
   },

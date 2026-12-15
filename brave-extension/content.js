@@ -1,4 +1,4 @@
-// An Office or PDF file on Nextcloud opens in its desktop Craft app, through ArtCraft Launcher,
+// An Office or PDF file on Nextcloud opens in its desktop Craft app, through udinCraft Launcher,
 // instead of the web editor: on a plain click in the Files list, and when the page is reached
 // through a link to the file by its id (https://server/f/123). A link to a Talk conversation
 // (https://server/call/token) is left alone: it stays in the browser.
@@ -9,7 +9,7 @@
 //
 // A file of a kind that another Craft app opens (an image, a drawing, a 3D model…) becomes
 // udincraft://file?server=…&path=…: the launcher doesn't open those from the server, so
-// artcraft-ext Open opens the copy in this Mac's Nextcloud folder (open.sh, which has the same list).
+// udinCraft Open opens the copy in this Mac's Nextcloud folder (open.sh, which has the same list).
 //
 // Left alone, so Nextcloud does what it always did: a click with a modifier key or another
 // button, folders, other kinds of file, and clicks in every view but "All files" and "Folder
