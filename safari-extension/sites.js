@@ -3,7 +3,7 @@
 // opens the link, and the page loads as usual.
 //
 // To use one of these sites in Safari after all, deny it to the extension: Safari > Settings >
-// Extensions > udinCraft > Edit Websites.
+// Extensions > artcraft-ext > Edit Websites.
 (() => {
 	'use strict'
 	if (window.top !== window) {

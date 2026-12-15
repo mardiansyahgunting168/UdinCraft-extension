@@ -1,4 +1,4 @@
-# udinCraft: open Nextcloud files in the desktop Craft apps
+# artcraft-ext: open Nextcloud files in the desktop Craft apps
 
 On the Nextcloud server nextcloud.example.com, a click on an Office or PDF file in Files opens it in
 its desktop Craft app (WordCraft, GridCraft, DeckCraft, PdfCraft…) instead of the web editor.
@@ -8,19 +8,19 @@ Works in Chrome, Brave, Edge, Opera, Firefox and Safari on macOS. The server is 
 
 Do the steps in this order.
 
-### 1. Download and install udinCraft Launcher
+### 1. Download and install ArtCraft Launcher
 
-Download the launcher and the Craft apps from the udinCraft suite release:
+Download the launcher and the Craft apps from the Craft suite release:
 
 **https://github.com/miqbalf/craft-launcher/releases/tag/udincraft-suite-20261204**
 
 Install **ArtCraft Launcher.app** in `/Applications`, open it once and sign in to your Nextcloud
 server. Install the Craft apps you need in `/Applications` too.
 
-### 2. Install udinCraft Open.app
+### 2. Install artcraft-ext Open.app
 
 From the [latest release](https://github.com/mardiansyahgunting168/art-craft-extension/releases/latest),
-download `udincraft-open-app-….zip`, unzip it and move **udinCraft Open.app** to
+download `artcraft-ext-open-app-….zip`, unzip it and move **artcraft-ext Open.app** to
 `~/Applications`. It is not notarized: right-click it, choose **Open** and confirm once. It
 passes the links from the browser to the launcher.
 
@@ -29,16 +29,16 @@ passes the links from the browser to the launcher.
 Download the file for your browser from the
 [latest release](https://github.com/mardiansyahgunting168/art-craft-extension/releases/latest).
 
-**Chrome, Brave, Edge, Opera, Vivaldi, Arc** (`udincraft-chrome-….zip`)
+**Chrome, Brave, Edge, Opera, Vivaldi, Arc** (`artcraft-ext-chrome-….zip`)
 
 1. Unzip it to a folder you keep (the browser loads it from there).
 2. Open `chrome://extensions` (`brave://extensions`, `edge://extensions`…) and switch on
    **Developer mode**.
 3. Click **Load unpacked** and choose the folder.
-4. Reload the Files tab. On the first click the browser asks whether to open "udinCraft Open":
+4. Reload the Files tab. On the first click the browser asks whether to open "artcraft-ext Open":
    tick "Always allow nextcloud.example.com…" and allow.
 
-**Firefox 128 or later** (`udincraft-firefox-….xpi`)
+**Firefox 128 or later** (`artcraft-ext-firefox-….xpi`)
 
 The add-on is not signed by Mozilla, so:
 
@@ -47,16 +47,16 @@ The add-on is not signed by Mozilla, so:
 - **Firefox Developer Edition, Nightly or ESR:** set `xpinstall.signatures.required` to `false`
   in `about:config`, then drag the `.xpi` onto Firefox. It then stays installed.
 
-If a click does nothing, open `about:addons` > udinCraft > **Permissions** and allow
+If a click does nothing, open `about:addons` > artcraft-ext > **Permissions** and allow
 nextcloud.example.com.
 
-**Safari** (`udincraft-safari-….zip`)
+**Safari** (`artcraft-ext-safari-….zip`)
 
-1. Unzip it, move **udinCraft Safari.app** to `~/Applications` and open it once (right-click >
+1. Unzip it, move **artcraft-ext Safari.app** to `~/Applications` and open it once (right-click >
    **Open**).
 2. Safari > Settings > Advanced: tick **Show features for web developers**.
 3. Safari > Settings > Developer: tick **Allow unsigned extensions** (asks for your password).
-4. Safari > Settings > Extensions: tick **udinCraft: open in desktop app**, then **Edit
+4. Safari > Settings > Extensions: tick **artcraft-ext: open in desktop app**, then **Edit
    Websites…** and set nextcloud.example.com to **Allow**.
 
 > **Important for Safari:** the extension is not signed by Apple, so Safari turns off **Allow
@@ -87,8 +87,8 @@ conversation in Claude. Set a site to **Deny** in step 4 to keep it in Safari.
 
 ## Uninstall
 
-Remove the extension from the browser, and delete `~/Applications/udinCraft Open.app` and
-`~/Applications/udinCraft Safari.app`. In Finder, Get Info > Open with > Change All gives each
+Remove the extension from the browser, and delete `~/Applications/artcraft-ext Open.app` and
+`~/Applications/artcraft-ext Safari.app`. In Finder, Get Info > Open with > Change All gives each
 kind of file its app back.
 
 ## For developers
@@ -100,7 +100,7 @@ The parts:
 - **`firefox-extension/manifest.json`**: the Firefox manifest.
 - **`safari-extension/`**: the Safari extension. There the app (`handler.swift`) opens the
   `udincraft://` link, so Safari doesn't ask on every click.
-- **`udincraft-open.applescript`** and **`open.sh`**: udinCraft Open.app. It registers the
+- **`artcraft-ext-open.applescript`** and **`open.sh`**: artcraft-ext Open.app. It registers the
   `udincraft://` scheme and is the default app for Office and PDF files: one in the Nextcloud
   folder is opened by the launcher from the server, one anywhere else in its Craft app.
 - The launcher reads `udincraft://open?server=…&path=…` given as an argument and opens that file
@@ -108,9 +108,9 @@ The parts:
 
 Build on this Mac:
 
-- `./build.sh` builds `~/Applications/udinCraft Open.app` and makes it the default for Office
+- `./build.sh` builds `~/Applications/artcraft-ext Open.app` and makes it the default for Office
   and PDF files (`set-default.swift`).
-- `./build-safari.sh` builds `~/Applications/udinCraft Safari.app`. With Xcode and an Apple ID
+- `./build-safari.sh` builds `~/Applications/artcraft-ext Safari.app`. With Xcode and an Apple ID
   added to it (Settings > Accounts), it signs with the "Apple Development" certificate and Safari
   then keeps the extension on.
 - `./build.sh <folder>` and `./build-safari.sh <folder>` only build the app in that folder,

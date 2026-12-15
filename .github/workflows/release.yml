@@ -1,5 +1,5 @@
 # Pushing a tag v<version> (the version in the manifests) builds the extension for Chrome and the
-# other Chromium browsers, Firefox and Safari, and udinCraft Open.app, and publishes them as a
+# other Chromium browsers, Firefox and Safari, and artcraft-ext Open.app, and publishes them as a
 # GitHub release. The source names a placeholder server; the release is built for the server in
 # the repository secret NEXTCLOUD_HOST (a host name, such as cloud.example.org).
 name: Release
@@ -35,15 +35,15 @@ jobs:
       - name: Build
         run: |
           mkdir -p dist build/firefox build/apps
-          (cd brave-extension && zip -qr "../dist/udincraft-chrome-$VERSION.zip" manifest.json content.js)
+          (cd brave-extension && zip -qr "../dist/artcraft-ext-chrome-$VERSION.zip" manifest.json content.js)
           cp firefox-extension/manifest.json brave-extension/content.js build/firefox/
-          (cd build/firefox && zip -qr "../../dist/udincraft-firefox-$VERSION.xpi" manifest.json content.js)
+          (cd build/firefox && zip -qr "../../dist/artcraft-ext-firefox-$VERSION.xpi" manifest.json content.js)
           ./build-safari.sh build/apps
           ./build.sh build/apps
-          ditto -c -k --keepParent "build/apps/udinCraft Safari.app" "dist/udincraft-safari-$VERSION.zip"
-          ditto -c -k --keepParent "build/apps/udinCraft Open.app" "dist/udincraft-open-app-$VERSION.zip"
+          ditto -c -k --keepParent "build/apps/artcraft-ext Safari.app" "dist/artcraft-ext-safari-$VERSION.zip"
+          ditto -c -k --keepParent "build/apps/artcraft-ext Open.app" "dist/artcraft-ext-open-app-$VERSION.zip"
 
       - name: Publish
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "$GITHUB_REF_NAME" dist/* --title "udinCraft $VERSION" --notes-file .github/release-notes.md
+        run: gh release create "$GITHUB_REF_NAME" dist/* --title "artcraft-ext $VERSION" --notes-file .github/release-notes.md

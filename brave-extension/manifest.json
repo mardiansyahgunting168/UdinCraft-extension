@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
-  "name": "udinCraft: open in desktop app",
+  "name": "artcraft-ext: open in desktop app",
   "version": "0.4.2",
-  "description": "On nextcloud.example.com, an Office or PDF file (clicked in Files, or reached through a /f/ link) opens in its desktop Craft app through udinCraft Launcher. Talk /call/ links stay in the browser.",
+  "description": "On nextcloud.example.com, an Office or PDF file (clicked in Files, or reached through a /f/ link) opens in its desktop Craft app through ArtCraft Launcher. Talk /call/ links stay in the browser.",
   "content_scripts": [
     {
       "matches": ["https://nextcloud.example.com/*"],

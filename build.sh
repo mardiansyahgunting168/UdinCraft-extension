@@ -1,10 +1,10 @@
 #!/bin/zsh
-# Builds ~/Applications/udinCraft Open.app and makes it the app that opens office and PDF files
+# Builds ~/Applications/artcraft-ext Open.app and makes it the app that opens office and PDF files
 # (it passes the ones outside the Nextcloud folder on to their Craft app: see open.sh).
 # `./build.sh <folder>` only builds the app in that folder (for a release): nothing is registered.
 set -e
 here=${0:A:h}
-app="${1:-$HOME/Applications}/udinCraft Open.app"
+app="${1:-$HOME/Applications}/artcraft-ext Open.app"
 plist="$app/Contents/Info.plist"
 types=(
 	org.openxmlformats.wordprocessingml.document com.microsoft.word.doc
@@ -17,17 +17,17 @@ types=(
 )
 
 rm -rf "$app"
-/usr/bin/osacompile -o "$app" "$here/udincraft-open.applescript"
+/usr/bin/osacompile -o "$app" "$here/artcraft-ext-open.applescript"
 install -m 755 "$here/open.sh" "$app/Contents/Resources/open.sh"
 /usr/bin/swiftc -O "$here/talk-go.swift" -o "$app/Contents/Resources/talk-go"
 
 pb() { /usr/libexec/PlistBuddy -c "$1" "$plist" }
 pb 'Add :CFBundleIdentifier string com.example.udincraft-open'
-pb 'Set :CFBundleName udinCraft Open'
+pb 'Set :CFBundleName artcraft-ext Open'
 pb 'Add :LSUIElement bool true'
 pb 'Add :CFBundleURLTypes array'
 pb 'Add :CFBundleURLTypes:0 dict'
-pb 'Add :CFBundleURLTypes:0:CFBundleURLName string udinCraft open link'
+pb 'Add :CFBundleURLTypes:0:CFBundleURLName string artcraft-ext open link'
 pb 'Add :CFBundleURLTypes:0:CFBundleURLSchemes array'
 pb 'Add :CFBundleURLTypes:0:CFBundleURLSchemes:0 string udincraft'
 pb 'Delete :CFBundleDocumentTypes'
