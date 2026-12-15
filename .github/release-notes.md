@@ -1,6 +1,8 @@
 Opens Office, PDF and other Craft files from Nextcloud Files in the desktop Craft apps. Talk links stay in the browser.
 
-Every browser also needs **udinCraft Open.app** (macOS) and udinCraft Launcher with open-link support (see the README).
+**First**, download and install udinCraft Launcher and the Craft apps: https://github.com/miqbalf/craft-launcher/releases/tag/udincraft-suite-20261204
+
+Every browser also needs **udinCraft Open.app** (below). The full guide is in the README.
 
 ## udinCraft Open.app (macOS, needed by every browser)
 
@@ -28,5 +30,7 @@ If a click does nothing, open `about:addons` > udinCraft > **Permissions** and a
 
 1. Download `udincraft-safari-….zip`, unzip it, move **udinCraft Safari.app** to `~/Applications` and open it once (right-click > **Open**, as above).
 2. Safari > Settings > Advanced: tick **Show features for web developers**.
-3. Safari > Settings > Developer: tick **Allow unsigned extensions**. Safari unticks it each time it quits.
+3. Safari > Settings > Developer: tick **Allow unsigned extensions**.
 4. Safari > Settings > Extensions: tick **udinCraft: open in desktop app**, then **Edit Websites…** and allow your Nextcloud server.
+
+> **Important:** Safari turns off **Allow unsigned extensions** every time it quits, and so after every restart of your computer. Do step 3 again each time, and check that the extension is still ticked in step 4.
