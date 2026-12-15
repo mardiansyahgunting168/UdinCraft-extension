@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "udinCraft: open in desktop app",
+  "version": "0.4.2",
+  "description": "On nextcloud.example.com, an Office or PDF file (clicked in Files, or reached through a /f/ link) opens in its desktop Craft app through udinCraft Launcher. Talk /call/ links stay in the browser.",
+  "permissions": ["nativeMessaging"],
+  "background": {
+    "scripts": ["background.js"],
+    "persistent": false
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://nextcloud.example.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_start"
+    },
+    {
+      "matches": ["https://web.whatsapp.com/*", "https://wa.me/*", "https://api.whatsapp.com/*", "https://open.spotify.com/*", "https://claude.ai/*"],
+      "js": ["sites.js"],
+      "run_at": "document_start"
+    }
+  ]
+}
