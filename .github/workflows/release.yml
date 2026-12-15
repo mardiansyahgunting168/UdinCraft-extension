@@ -46,4 +46,6 @@ jobs:
       - name: Publish
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "$GITHUB_REF_NAME" dist/* --title "udinCraft $VERSION" --notes-file .github/release-notes.md
+        run: |
+          sed "s/{version}/$VERSION/g" .github/release-notes.md > build/notes.md
+          gh release create "$GITHUB_REF_NAME" dist/* --title "udinCraft $VERSION" --notes-file build/notes.md

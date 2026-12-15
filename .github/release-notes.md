@@ -4,6 +4,15 @@ Opens Office, PDF and other Craft files from Nextcloud Files in the desktop Craf
 
 Every browser also needs **udinCraft Open.app** (below). The full guide is in the README.
 
+## Downloads
+
+| For | Download | Install |
+| --- | --- | --- |
+| **Every browser** (macOS app, install first) | [udincraft-open-app-{version}.zip](https://github.com/mardiansyahgunting168/art-craft-extension/releases/download/v{version}/udincraft-open-app-{version}.zip) | [udinCraft Open.app](#udincraft-openapp-macos-needed-by-every-browser) |
+| **Chromium**: Chrome, Brave, Edge, Opera, Vivaldi, Arc | [udincraft-chrome-{version}.zip](https://github.com/mardiansyahgunting168/art-craft-extension/releases/download/v{version}/udincraft-chrome-{version}.zip) | [Chromium](#chrome-brave-edge-opera-vivaldi-arc) |
+| **Firefox** 128 or later | [udincraft-firefox-{version}.xpi](https://github.com/mardiansyahgunting168/art-craft-extension/releases/download/v{version}/udincraft-firefox-{version}.xpi) | [Firefox](#firefox) |
+| **Safari** (macOS) | [udincraft-safari-{version}.zip](https://github.com/mardiansyahgunting168/art-craft-extension/releases/download/v{version}/udincraft-safari-{version}.zip) | [Safari](#safari) |
+
 ## udinCraft Open.app (macOS, needed by every browser)
 
 1. Download `udincraft-open-app-….zip`, unzip it and move **udinCraft Open.app** to `~/Applications`.
