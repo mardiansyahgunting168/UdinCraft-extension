@@ -1,6 +1,8 @@
 Opens Office, PDF and other Craft files from Nextcloud Files in the desktop Craft apps. Talk links stay in the browser.
 
-**First**, download and install udinCraft Launcher and the Craft apps: https://github.com/miqbalf/craft-launcher/releases/tag/udincraft-suite-20261204
+**First**, install udinCraft Launcher **0.19.4 or later**: https://github.com/miqbalf/craft-launcher/releases/tag/udincraft-v0.19.4-20261217
+Older launchers (such as 0.19.3 in the suite release) ignore the links: a click only shows the launcher window and the file never opens.
+The Craft apps themselves: https://github.com/miqbalf/craft-launcher/releases/tag/udincraft-suite-20261204
 
 Every browser also needs **udinCraft Open.app** (below). The full guide is in the README.
 

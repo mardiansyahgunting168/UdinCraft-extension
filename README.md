@@ -17,6 +17,12 @@ Download the launcher and the Craft apps from the udinCraft suite release:
 Install **ArtCraft Launcher.app** in `/Applications`, open it once and sign in to your Nextcloud
 server. Install the Craft apps you need in `/Applications` too.
 
+The launcher must be **version 0.19.4 or later**: older versions ignore the `udincraft://` links,
+so a click only brings up the launcher window and the file never opens. The suite release above
+still lists 0.19.3; take the launcher from
+**https://github.com/miqbalf/craft-launcher/releases/tag/udincraft-v0.19.4-20261217** instead
+(`artcraft-launcher-0.19.4-macos-universal.dmg`).
+
 ### 2. Install udinCraft Open.app
 
 From the [latest release](https://github.com/mardiansyahgunting168/art-craft-extension/releases/latest),
